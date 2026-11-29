@@ -188,7 +188,7 @@ fn _findsrcs(
 	tagdepth: size,
 ) (void | error) = {
 	const pathstr = path::string(buf);
-	const stat = match (os::stat(pathstr)) {
+	let stat = match (os::stat(pathstr)) {
 	case let stat: fs::filestat =>
 		yield stat;
 	case fs::error =>
@@ -201,7 +201,7 @@ fn _findsrcs(
 			res.mtime = stat.mtime;
 		};
 		tmp = os::realpath(tmp)?;
-		const stat = os::stat(tmp)?;
+		stat = os::stat(tmp)?;
 	};
 
 	if (fs::isfile(stat.mode)) {
