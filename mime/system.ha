@@ -26,7 +26,7 @@ fn load_systemdb() (void | fs::error | io::error | utf8::invalid | nomem) = {
 			continue;
 		};
 
-		const (mime, exts) = strings::cut(line, "\t");
+		let (mime, exts) = strings::cut(line, "\t");
 		exts = strings::trim(exts);
 		if (len(exts) == 0) {
 			continue;

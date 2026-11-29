@@ -183,7 +183,7 @@ export fn fixedzone(
 // present; or, as a last resort, [[UTC]] is used as a default.
 //
 // If set using the file at [[LOCALTIME_PATH]], the .name field will be empty.
-export const LOCAL: locality = &TZ_UTC;
+export let LOCAL: locality = &TZ_UTC;
 
 @init fn init_tz_local() void = {
 	match (os::getenv("TZ")) {

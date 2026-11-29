@@ -81,7 +81,7 @@ export fn resolve(
 	addr: str,
 	service: str,
 ) (([]ip::addr, u16) | error | nomem) = {
-	const (addr, port) = splitaddr(addr, service)?;
+	let (addr, port) = splitaddr(addr, service)?;
 	if (service == "unknown" && port == 0) {
 		return unknown_service;
 	};

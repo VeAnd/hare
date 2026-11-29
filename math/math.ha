@@ -167,7 +167,7 @@ export fn logf64(x: f64) f64 = {
 	};
 
 	// Reduce
-	const (f1, ki) = frexpf64(x);
+	let (f1, ki) = frexpf64(x);
 	if (f1 < (SQRT_2 / 2f64)) {
 		f1 *= 2f64;
 		ki -= 1i64;
@@ -823,7 +823,7 @@ export fn modf64(x: f64, y: f64) f64 = {
 	};
 
 	for (r >= y) {
-		const (r_frac, r_exp) = frexpf64(r);
+		let (r_frac, r_exp) = frexpf64(r);
 		if (r_frac < y_frac) {
 			r_exp -= 1i64;
 		};

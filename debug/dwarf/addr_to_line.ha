@@ -64,7 +64,7 @@ export fn addr_to_line(
 	defer line_program_finish(&prog);
 
 	let last = line_state { ... };
-	for (const state => line_next(&prog)?) {
+	for (let state => line_next(&prog)?) {
 		defer last = state;
 
 		if (state.file == 1) {
