@@ -250,7 +250,7 @@ export fn from_moment(loc: locality, m: chrono::moment) (date | chrono::tscmisma
 		return (loc.tsc, m.tsc): chrono::tscmismatch;
 	};
 
-	const d = init();
+	let d = init();
 	d.sec = m.sec;
 	d.nsec = m.nsec;
 	d.tsc = m.tsc;
@@ -298,7 +298,7 @@ export fn from_str(
 	locs: locality...
 ) (date | parsefail | insufficient | invalid) = {
 	// TODO: consider having defaults for year, month, day.
-	const v = newvirtual();
+	let v = newvirtual();
 	v.zoff = zflag::LAP_EARLY | zflag::GAP_END;
 	v.hour = 0;
 	v.minute = 0;

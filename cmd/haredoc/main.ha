@@ -299,7 +299,7 @@ fn doc(name: str, cmd: *getopt::command) (void | error) = {
 	const srcs = if (!ambiguous && modpath != "") modsrcs else declsrcs;
 	const summary = doc::sort_decls(decls);
 	defer doc::finish_summary(summary);
-	const ctx = doc::context {
+	let ctx = doc::context {
 		mctx = &ctx,
 		ident = id,
 		tags = tags,

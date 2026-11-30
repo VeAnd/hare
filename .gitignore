@@ -4,3 +4,6 @@ config.mk
 docs/*.1
 docs/*.5
 docs/html
+*.patch
+check.log
+patch_1_hare.txt

@@ -253,7 +253,7 @@ export fn load_tzif(h: io::handle, tz: *timezone) (void | invalidtzif | io::erro
 	defer if (!ok) free(zones);
 	for (let i = 0z; i < typecnt; i += 1) {
 		const idx = i * 6;
-		const zone = zonephase { ... };
+		let zone = zonephase { ... };
 
 		// offset
 		const zoff = endian::begetu32(zonedata[idx..idx + 4]): i32;

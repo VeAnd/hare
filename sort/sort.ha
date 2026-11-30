@@ -98,7 +98,7 @@ type run = struct {
 fn powersort(items: []opaque, itemsz: size, cmp: *cmpfunc) (void | nomem) = {
 	// npowers = floor(log2(n)) + 1
 	const npowers = math::bit_size(len(items)) + 1;
-	const runs: []run = alloc([run { start = EMPTY, ... }...], npowers + 1)?;
+	let runs: []run = alloc([run { start = EMPTY, ... }...], npowers + 1)?;
 	defer free(runs);
 	let top = 0u8;
 
