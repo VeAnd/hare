@@ -27,7 +27,7 @@ export type path = (str | []u8 | *const u8);
 let pathbuf: [PATH_MAX]u8 = [0...];
 
 fn copy_kpath(path: path, buf: []u8) (*const u8 | errno) = {
-	let path = match (path) {
+	let path: []u8 = match (path) {
 	case let c: *const u8 =>
 		return c;
 	case let s: str =>
@@ -560,7 +560,7 @@ export fn ppoll(
 };
 
 export fn poll(fds: *[*]pollfd, nfds: nfds_t, timeout: int) (int | errno) = {
-	const ts = timespec {
+	let ts = timespec {
 		tv_sec = timeout % 1000,
 		tv_nsec = timeout * 1000000,
 	};

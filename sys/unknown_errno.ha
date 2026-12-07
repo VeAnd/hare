@@ -11,11 +11,11 @@ fn unknown_errno(err: errno) str = {
 
 	if (err < 0) {
 		static append(sl, '-')!;
-		const s = u64tos(ubuf, -err: u64);
+		let s = u64tos(ubuf, -err: u64);
 		static append(sl, *(&s: *[]u8)...)!;
 		static append(sl, ']')!;
 	} else {
-		const s = u64tos(ubuf, err: u64);
+		let s = u64tos(ubuf, err: u64);
 		static append(sl, *(&s: *[]u8)...)!;
 		static append(sl, ']')!;
 	};
