@@ -3,7 +3,7 @@
 
 use bytes;
 
-const whitespace: [_]u8 = [' ', '\n', '\t', '\r'];
+let whitespace: [_]u8 = [' ', '\n', '\t', '\r'];
 
 // Returns a string (borrowed from given input string) after trimming off of
 // the start of the input string the characters in the given list of runes. If
